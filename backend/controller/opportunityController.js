@@ -1,8 +1,12 @@
 const pool = require("../db");
 
+
+// GET ALL OPPORTUNITIES
+
 const getOpportunities = async (req, res) => {
     try {
-        const result = await pool.query(`
+        const result = await pool.query(
+            `
             SELECT
                 id,
                 created_by,
@@ -10,10 +14,12 @@ const getOpportunities = async (req, res) => {
                 description,
                 type,
                 deadline,
-                created_at
+                created_at,
+                updated_at
             FROM opportunities
             ORDER BY created_at DESC
-        `);
+            `
+        );
 
         res.status(200).json({
             success: true,
@@ -30,27 +36,27 @@ const getOpportunities = async (req, res) => {
     }
 };
 
-// module.exports = {
-//     getOpportunities
-// };
 
-// Code for the create opportunity
+
+// CREATE OPPORTUNITY
 
 const createOpportunity = async (req, res) => {
     try {
-
         const {
-            created_by,
             title,
             description,
             type,
             deadline
         } = req.body;
 
-        if (!created_by || !title || !description || !type) {
+        // User identity comes from verified JWT
+        const created_by = req.user.id;
+
+        // Validate required fields
+        if (!title || !description || !type) {
             return res.status(400).json({
                 success: false,
-                message: "created_by, title, description and type are required"
+                message: "Title, description and type are required"
             });
         }
 
@@ -67,7 +73,8 @@ const createOpportunity = async (req, res) => {
                 description,
                 type,
                 deadline,
-                created_at
+                created_at,
+                updated_at
             `,
             [
                 created_by,
@@ -94,12 +101,9 @@ const createOpportunity = async (req, res) => {
     }
 };
 
-// module.exports = {
-//     getOpportunities,
-//     createOpportunity
-// };
 
-// PATCH - modify an existing opportunity 
+
+// UPDATE OPPORTUNITY
 
 const updateOpportunity = async (req, res) => {
     try {
@@ -148,13 +152,6 @@ const updateOpportunity = async (req, res) => {
             ]
         );
 
-        if (result.rows.length === 0) {
-            return res.status(404).json({
-                success: false,
-                message: "Opportunity not found"
-            });
-        }
-
         res.status(200).json({
             success: true,
             message: "Opportunity updated successfully",
@@ -171,7 +168,10 @@ const updateOpportunity = async (req, res) => {
     }
 };
 
-// DELETE - remove an opportunity
+
+
+// DELETE OPPORTUNITY
+
 const deleteOpportunity = async (req, res) => {
     try {
         const { id } = req.params;
@@ -184,13 +184,6 @@ const deleteOpportunity = async (req, res) => {
             `,
             [id]
         );
-
-        if (result.rows.length === 0) {
-            return res.status(404).json({
-                success: false,
-                message: "Opportunity not found"
-            });
-        }
 
         res.status(200).json({
             success: true,
@@ -207,6 +200,11 @@ const deleteOpportunity = async (req, res) => {
         });
     }
 };
+
+
+
+// EXPORT CONTROLLERS
+
 module.exports = {
     getOpportunities,
     createOpportunity,

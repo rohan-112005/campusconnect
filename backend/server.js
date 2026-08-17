@@ -1,15 +1,24 @@
 const express = require("express");
 const pool = require("./db");
-
+const authRoutes = require("./routes/authRoutes");
 const opportunityRoutes = require("./routes/opportunityRoutes");
-
+const logger = require("./middleware/logger");
 const app = express();
+const adminRoutes = require("./routes/adminRoutes");
+const profileRoutes = require("./routes/profileRoutes");
+const applicationRoutes = require("./routes/applicationRoutes");
+
+app.use(express.json());
+app.use(logger);
+app.use("/api/auth", authRoutes);
+app.use("/api/opportunities", opportunityRoutes);
+app.use("/api/profile", profileRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/applications", applicationRoutes);
 
 const PORT = 3000;
 
-app.use(express.json());
 
-app.use("/api/opportunities", opportunityRoutes);
 
 
 app.get("/", (req, res) => {
