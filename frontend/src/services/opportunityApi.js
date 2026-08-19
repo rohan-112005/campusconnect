@@ -3,9 +3,11 @@
  * Interacts directly with backend /api/opportunities endpoints
  */
 
+import { API_BASE_URL } from './api';
+
 export async function fetchOpportunities() {
   try {
-    const response = await fetch('/api/opportunities', {
+    const response = await fetch(`${API_BASE_URL}/api/opportunities`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json'
@@ -39,7 +41,7 @@ export async function createOpportunity(opportunityData, token) {
       deadline: opportunityData.deadline ? new Date(opportunityData.deadline).toISOString() : null
     };
 
-    const response = await fetch('/api/opportunities', {
+    const response = await fetch(`${API_BASE_URL}/api/opportunities`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -74,7 +76,7 @@ export async function updateOpportunity(id, opportunityData, token) {
       deadline: opportunityData.deadline ? new Date(opportunityData.deadline).toISOString() : null
     };
 
-    const response = await fetch(`/api/opportunities/${id}`, {
+    const response = await fetch(`${API_BASE_URL}/api/opportunities/${id}`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -102,7 +104,7 @@ export async function updateOpportunity(id, opportunityData, token) {
 
 export async function deleteOpportunity(id, token) {
   try {
-    const response = await fetch(`/api/opportunities/${id}`, {
+    const response = await fetch(`${API_BASE_URL}/api/opportunities/${id}`, {
       method: 'DELETE',
       headers: {
         'Content-Type': 'application/json',

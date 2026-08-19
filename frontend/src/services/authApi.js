@@ -3,6 +3,8 @@
  * Interacts directly with backend /api/auth endpoints
  */
 
+import { API_BASE_URL } from './api';
+
 export async function registerUser(userData) {
   try {
     const payload = {
@@ -13,7 +15,7 @@ export async function registerUser(userData) {
       year: userData.year ? parseInt(userData.year, 10) : null
     };
 
-    const response = await fetch('/api/auth/register', {
+    const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -54,7 +56,7 @@ export async function loginUser(credentials) {
       password: credentials.password
     };
 
-    const response = await fetch('/api/auth/login', {
+    const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

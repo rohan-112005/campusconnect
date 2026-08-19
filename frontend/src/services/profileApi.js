@@ -3,9 +3,11 @@
  * Interacts directly with backend /api/profile endpoints
  */
 
+import { API_BASE_URL } from './api';
+
 export async function fetchProfile(token) {
   try {
-    const response = await fetch('/api/profile', {
+    const response = await fetch(`${API_BASE_URL}/api/profile`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -39,7 +41,7 @@ export async function updateProfile(profileData, token) {
       year: profileData.year ? parseInt(profileData.year, 10) : undefined
     };
 
-    const response = await fetch('/api/profile', {
+    const response = await fetch(`${API_BASE_URL}/api/profile`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',

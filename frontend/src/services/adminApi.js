@@ -3,9 +3,11 @@
  * Interacts directly with backend /api/admin endpoints
  */
 
+import { API_BASE_URL } from './api';
+
 export async function fetchAdminDashboard(token) {
   try {
-    const response = await fetch('/api/admin/dashboard', {
+    const response = await fetch(`${API_BASE_URL}/api/admin/dashboard`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',

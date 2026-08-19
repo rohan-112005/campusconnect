@@ -3,9 +3,11 @@
  * Interacts directly with backend /api/applications endpoints
  */
 
+import { API_BASE_URL } from './api';
+
 export async function applyToOpportunity(opportunityId, token) {
   try {
-    const response = await fetch(`/api/applications/${opportunityId}`, {
+    const response = await fetch(`${API_BASE_URL}/api/applications/${opportunityId}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -32,7 +34,7 @@ export async function applyToOpportunity(opportunityId, token) {
 
 export async function fetchMyApplications(token) {
   try {
-    const response = await fetch('/api/applications/my', {
+    const response = await fetch(`${API_BASE_URL}/api/applications/my`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -60,7 +62,7 @@ export async function fetchMyApplications(token) {
 
 export async function fetchOpportunityApplicants(opportunityId, token) {
   try {
-    const response = await fetch(`/api/applications/opportunity/${opportunityId}`, {
+    const response = await fetch(`${API_BASE_URL}/api/applications/opportunity/${opportunityId}`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -88,7 +90,7 @@ export async function fetchOpportunityApplicants(opportunityId, token) {
 
 export async function updateApplicationStatus(applicationId, status, token) {
   try {
-    const response = await fetch(`/api/applications/${applicationId}`, {
+    const response = await fetch(`${API_BASE_URL}/api/applications/${applicationId}`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
