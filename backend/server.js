@@ -1,4 +1,6 @@
+require("dotenv").config();
 const express = require("express");
+const cors = require("cors");
 const pool = require("./db");
 const authRoutes = require("./routes/authRoutes");
 const opportunityRoutes = require("./routes/opportunityRoutes");
@@ -8,6 +10,16 @@ const adminRoutes = require("./routes/adminRoutes");
 const profileRoutes = require("./routes/profileRoutes");
 const applicationRoutes = require("./routes/applicationRoutes");
 
+const allowedOrigins = [
+    process.env.CLIENT_URL,
+    "http://localhost:5173"
+].filter(Boolean);
+
+app.use(cors({
+    origin: allowedOrigins,
+    credentials: true
+}));
+
 app.use(express.json());
 app.use(logger);
 app.use("/api/auth", authRoutes);
@@ -16,7 +28,7 @@ app.use("/api/profile", profileRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/applications", applicationRoutes);
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 
 

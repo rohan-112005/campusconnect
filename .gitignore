@@ -4,6 +4,7 @@
 
 .env
 .env.*
+!.env.example
 
 
 
@@ -47,3 +48,6 @@ Thumbs.db
 
 .vscode/
 .idea/
+
+# Database backups
+database-backup/
